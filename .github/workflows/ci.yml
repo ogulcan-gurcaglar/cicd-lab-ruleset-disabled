@@ -7,10 +7,13 @@ on:
         default: world
   push:
     branches: [main]
-permissions: write-all
+permissions:
+  contents: read
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "hello ${{ inputs.name }}"
+      - env:
+          NAME: ${{ inputs.name }}
+        run: echo "hello $NAME"
